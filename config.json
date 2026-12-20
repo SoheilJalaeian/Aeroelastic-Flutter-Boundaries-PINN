@@ -9,10 +9,27 @@
       "table_iv.csv": "5eb1beed3c74a6c23d52ab15580cedf115aeab9114ef5bc0826f9b20b015ae3b"
     }
   },
-  "planned_only": {
+  "tn1594_sha256": {
+    "naca-tn-1594.pdf": "2270e741830fb6786a7b8ef912a8cc1d7859590ca67df7f775101ea2ee1d9c0b",
+    "tn1594_runs.csv": "739a8fc558313ad1058c6513a18b260773406044b76cbceeafd1990018309e2b",
+    "tn1594_weights.csv": "9d06b10e1cae1e1ceff68b30449427a055cf5b1ed5b0cd108237050e91facc67",
+    "tn1594_wing.json": "94551ee600d9636e08dfa088bcc87876d5d3a0addaa0a2382d795fc0a9cb7bce"
+  },
+  "solver": {
+    "damping_fraction": 0.01,
+    "max_speed_mps": 160,
+    "step_mps": 1.0,
+    "fine_step_mps": 0.25
+  },
+  "study": {
     "training_seeds": [42, 43, 44],
-    "test_seed": 2026,
+    "split_seed": 2026,
+    "train_size": 25,
+    "validation_size": 16,
     "hidden_widths": [32, 32],
+    "output_scales": [85.0, 18.0, 0.5],
+    "label_scales": [30.0, 8.0],
+    "physics_weight": 0.01,
     "adam_learning_rate": 0.002,
     "updates": 2000,
     "log_interval": 50

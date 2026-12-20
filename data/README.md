@@ -1,4 +1,39 @@
-# Experimental source and units
+# Wind-tunnel data and provenance
+
+## NACA TN 1594
+
+Harry L. Runyan and John L. Sewall, *Experimental Investigation of the Effects of Concentrated Weights on Flutter Characteristics of a Straight Cantilever Wing* (June 1948). [NASA record and public-use notice](https://ntrs.nasa.gov/citations/19930082244) · [Original NASA scan](https://ntrs.nasa.gov/api/citations/19930082244/downloads/19930082244.pdf) · [Local copy](raw/naca-tn-1594.pdf)
+
+Downloaded 2026-12-19 in Toronto. The following manually transcribed excerpts were checked visually against the scan. [config.json](../config.json) pins the PDF and excerpts by SHA-256. Hashes detect subsequent changes. Transcription and interpretation errors remain possible.
+
+| File | Source location | Fields |
+|---|---|---|
+| [Wing](raw/tn1594_wing.json) | [Printed p. 4](raw/naca-tn-1594.pdf#page=5) and [Fig. 2](raw/naca-tn-1594.pdf#page=18) | 48 in span, 8 in chord, 3.48 lbf weight, 0.0384 in·lbf·s² inertia about the elastic axis, EI and GJ in lbf·in², elastic axis and center of gravity in percent chord from the leading edge |
+| [Attachments](raw/tn1594_weights.csv) | [Table I, p. 8](raw/naca-tn-1594.pdf#page=9) and [symbols, p. 2](raw/naca-tn-1594.pdf#page=3) | Twelve attachment configurations. Weight ratio, signed center offset from elastic axis in half chords and inertia ratio about that axis |
+| [Runs](raw/tn1594_runs.csv) | [Table II, pp. 9–13](raw/naca-tn-1594.pdf#page=10) | Numbered runs 1–17, 18–40, 41–61, 62–76 and 77–96 on successive pages. One event row per run. Station in inches, true speed in ft/s, density in slug/ft³, flutter frequency in cycles/s and coded observations |
+
+### Reading the tables
+
+- Table I footnote a and the symbol definition use the elastic axis. The apparatus prose on p. 4 also mentions the wing center of gravity. The analysis follows the explicit definition and footnote. A negative offset means forward. Wing CG offset is $(0.454-0.437)c$. The weight's reported inertia already includes eccentricity.
+- Use the stated distance from the root even when the label “tip” appears beside 47 in. Other weights have stations at 48 in. A bare wing has blank station and offset, with zero attached mass and inertia.
+- Use the **true** speed column $v$, distinct from indicated speed $v_i$. Use $f_f$, separate from the zero-flow natural frequencies. A zero frequency printed for divergence is preserved as a source code. Dashes and “No record” remain blank. No speed or frequency is inferred from a curve. Table II also includes pre/post natural-frequency readings, gas composition, Mach and Reynolds numbers. Those columns were omitted from the excerpt.
+- One foot equals 0.3048 m. One slug equals one lbf·s²/ft, so the density conversion factor is lbf/ft⁴ using SciPy SI constants. Multiply lbf by 4.4482216152605 and divide by standard gravity to obtain kg of mass. Multiply in·lbf·s² by 0.0254 × 4.4482216152605 to obtain kg·m². Cycles/s equal Hz.
+- Observations are compact summaries of the remarks. First, second and both refer to bending descriptions. Keep the published speed–frequency pairs even if the reported mode is outside the solver basis. Preserve probable mode, near-divergence, intermittent, potential extra nodes, small-amplitude, unspecified and damage flags. Run 7 involved damage followed by repair. Runs 56–57 have a tabulated pair and no mode remark.
+- The test procedure on [p. 5](raw/naca-tn-1594.pdf#page=6) describes approximately 1 mph increments near flutter and cautions about visual judgments. This is no formal uncertainty interval. No per-run confidence bounds or structural damping fractions were taken from these tables. Gas composition varied, including Freon-12 mixtures. Density alone cannot capture all differences.
+
+### Selection before fitting
+
+| Disposition | Runs | Reason |
+|---|---|---|
+| End plate | 43, 44, 46–53 | Different tip flow. Run 53 is treated as a repeat of 52 based on its remark. Run 45 explicitly has no end plate. |
+| Divergence | 24 other runs in [the manifest](../results/splits.json) | Speed represents a non-flutter observation. Keep these cases for solver classification. |
+| Missing frequency | 10 | No oscillograph frequency recorded. |
+| Ambiguous for a single onset | 34, 42, 94 | Multiple bending regimes, a reported flutter speed band, or a debatable event. Keep the published pairs for audit only. |
+| Study | 58 | A usable single speed and frequency pair under these selection rules. |
+
+These are selection decisions, including conservative interpretations of 34 and 42. All 96 rows remain in [cases.csv](../results/cases.csv). The calculations use the density recorded at each event, held constant in each speed sweep. Table I and the wing inputs are shared across runs. The 96 records do not represent independent wings.
+
+## NACA TR 1390
 
 C. H. Wilts, *Incompressible Flutter Characteristics of Representative Aircraft Wings* (1958), NACA TR 1390, printed page 1391, Tables III–IV. [NASA NTRS record and public-use notice](https://ntrs.nasa.gov/citations/19930092369) · [Archived scan, PDF page 7](raw/naca-tr-1390.pdf#page=7).
 

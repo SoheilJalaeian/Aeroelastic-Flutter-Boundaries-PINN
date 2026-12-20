@@ -1,5 +1,7 @@
 # Physics-Informed Neural Network for Aeroelastic Flutter Boundaries
 
+> **Historical design proposal.** The completed [wind-tunnel study](README.md) uses published experimental runs. Its [decision record](STATUS.md) explains changes to this synthetic plan. Use the README for current commands and the [report](results/report.md) for measured results.
+
 **One-day roadmap · 09:00–18:00 · One developer · CPU only**
 
 By 18:00, a user should be able to enter a wing's torsional rigidity and mass offset, predict its first flutter speed and frequency, and compare the result with a direct eigenvalue calculation. The project also reports the relative amplitude and phase of bending and twist at flutter.

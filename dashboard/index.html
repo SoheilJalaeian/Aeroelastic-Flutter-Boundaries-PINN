@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AeroPINN · Flutter boundary analysis</title>
+  <link rel="icon" href="wing.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="wing.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#overview"><img src="wing.svg" width="42" height="38" alt="">Aero<span>PINN</span></a>
+    <nav aria-label="Dashboard">
+      <a href="#overview"><i data-icon="grid"></i>Overview</a>
+      <a href="#runs"><i data-icon="list"></i>Run explorer</a>
+      <a href="#performance"><i data-icon="chart"></i>Performance</a>
+      <a href="#method"><i data-icon="book"></i>Methodology</a>
+    </nav>
+    <button id="export" title="Download held-out predictions for all four methods"><i data-icon="download"></i>Export CSV</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1 id="title">Flutter boundary analysis</h1><p id="subtitle"></p></div>
+    <div class="actions">
+      <div class="run-controls">
+        <button id="previous" aria-label="Previous held-out run" title="Previous run"><i data-icon="left"></i></button>
+        <label class="choice"><select id="run" aria-label="Held-out run"></select><i data-icon="down"></i></label>
+        <button id="next" aria-label="Next held-out run" title="Next run"><i data-icon="right"></i></button>
+      </div>
+      <button class="primary" id="demo"><i data-icon="play"></i>Play demo</button>
+    </div>
+  </div>
+
+  <section id="overview" class="view">
+    <div id="tour" hidden>
+      <div><b id="step"></b><span id="caption" aria-live="polite"></span></div>
+      <div class="actions">
+        <button id="pauseDemo"></button>
+        <button id="advance">Next<i data-icon="right"></i></button>
+        <button id="end" aria-label="End demo" title="End demo"><i data-icon="close"></i></button>
+      </div>
+      <div id="progress"></div>
+    </div>
+    <div class="panels">
+      <article class="viewer" id="viewer">
+        <div class="scene">
+          <div class="panel-head">
+            <h2><i data-icon="cube"></i>Wing mode shape</h2>
+            <div class="tools">
+              <button id="motion"></button>
+              <button id="reset" aria-label="Reset wing view" title="Reset wing view"><i data-icon="reset"></i></button>
+              <button id="expand"></button>
+            </div>
+          </div>
+          <canvas id="wing" tabindex="0" aria-label="Illustrative cantilever wing. Drag or use arrow keys to rotate the view."></canvas>
+          <div class="scale"><span>Relative bending</span><div></div><div><span>0</span><span>1</span></div></div>
+          <small class="motion-note" id="motionNote"></small>
+        </div>
+        <div id="conditions" class="conditions"></div>
+      </article>
+      <article class="prediction">
+        <div class="panel-head"><h2><i data-icon="activity"></i>Flutter prediction</h2><span class="badge">Held-out run</span></div>
+        <div id="prediction" aria-live="polite"></div>
+        <button class="link detail" id="detail">View run details<i data-icon="rightArrow"></i></button>
+      </article>
+      <article class="trend">
+        <div class="panel-head">
+          <h2><i data-icon="line"></i>Predicted vs. measured</h2>
+          <div class="toggle" id="metric"><button data-metric="U">Speed</button><button data-metric="f">Frequency</button></div>
+        </div>
+        <div class="legend"><span class="pinn">PINN</span><span class="measured">Measured</span><small id="unit"></small></div>
+        <div class="plot" id="plot"></div>
+        <p class="axis">Held-out run ID</p>
+      </article>
+      <article class="comparison">
+        <div class="panel-head">
+          <h2><i data-icon="chart"></i>Model comparison</h2>
+          <a href="#performance" class="link">View all<i data-icon="rightArrow"></i></a>
+        </div>
+        <div id="summary"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="runs" hidden>
+    <article class="box" id="runDetails"></article>
+    <article class="box">
+      <div class="panel-head">
+        <h2><i data-icon="list"></i>Wind-tunnel records</h2>
+        <div class="filters">
+          <input type="search" id="search" placeholder="Find run ID" aria-label="Search by run ID">
+          <select id="filter" aria-label="Filter by split">
+            <option value="all">All records</option><option value="test">Held out</option>
+            <option value="train">Training</option><option value="validation">Validation</option><option value="excluded">Excluded</option>
+          </select>
+        </div>
+      </div>
+      <p id="recordCount"></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Run ID</th><th>Split or exclusion</th><th>Weight</th><th>Station (m)</th><th>Density (kg/m³)</th><th>Speed (m/s)</th><th>Frequency (Hz)</th><th>Solver event</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="view" id="performance" hidden>
+    <article class="box">
+      <div class="panel-head">
+        <h2><i data-icon="chart"></i>Held-out errors</h2>
+        <select id="score" aria-label="Error statistic">
+          <option value="mape_pct">Mean absolute %</option>
+          <option value="p95_pct">95th percentile %</option>
+          <option value="worst_pct">Maximum %</option>
+          <option value="mae">Mean absolute error</option>
+        </select>
+      </div>
+      <div id="scores"></div>
+      <p>Neural predictions are averaged across seeds before scoring. The solver predicted divergence on run 75, so its flutter errors cover 16 runs. Lower errors are better.</p>
+    </article>
+    <div class="panels">
+      <article class="box">
+        <div class="panel-head"><h2><i data-icon="line"></i>Validation history</h2><select id="seed" aria-label="Training seed"></select></div>
+        <div class="legend"><span class="pinn">PINN</span><span class="measured">Label-only</span><small>Mean MAPE (%)</small></div>
+        <div class="plot" id="training"></div>
+        <p class="axis">Adam updates</p>
+        <p>The validation score averages speed and frequency errors. Each model keeps the checkpoint with its lowest score.</p>
+      </article>
+      <article class="box">
+        <h2><i data-icon="activity"></i>Physics checks</h2>
+        <div id="checks"></div>
+        <p>Predictions fit the tunnel speeds more closely than the simplified solver. The disagreement in mode shapes makes the learned tip ratios unreliable.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="method" hidden>
+    <div class="panels">
+      <article class="box">
+        <h2><i data-icon="book"></i>Can physics improve predictions from 25 runs?</h2>
+        <p>Flutter occurs when air loads feed energy into a wing’s vibration. The experiment measured the speed and frequency at onset as researchers changed the mass and location of a weight on one cantilever wing.</p>
+        <div id="split"></div>
+        <h3>01 &nbsp; Select observations</h3>
+        <p>Runyan and Sewall reported 96 runs in NACA TN 1594. We set aside 10 end-plate tests, 24 other divergence events, three ambiguous results and one incomplete pair. Repeated configurations stay together in the split.</p>
+        <h3>02 &nbsp; Train two networks</h3>
+        <p>Both networks use span fraction, mass ratio, normalized mass moment, inertia ratio and fluid density. Two 32-unit tanh layers learn from the same 25 runs, with paired initial weights and 2,000 Adam updates per seed.</p>
+        <p>The physics-informed neural network (PINN) adds the normalized residual from coupled bending and twist equations. A validation sweep selected a residual weight of 0.01. The label-only network uses measured speed and frequency alone.</p>
+        <h3>03 &nbsp; Test on unseen configurations</h3>
+        <p>The test set spans 15 configurations. We compare the three-seed neural averages with four-neighbor inverse-distance weighting (IDW) and a separate quasi-steady eigenvalue solver. The solver supplies no training labels.</p>
+      </article>
+      <div>
+        <article class="box">
+          <h2><i data-icon="cube"></i>Wing and animation</h2>
+          <div id="dimensions"></div>
+          <p>The viewer uses the solver’s trial shapes for bending and twist. Color shows the tip-normalized bending shape. The motion runs at 0.05× the predicted frequency with exaggerated, illustrative amplitudes and phase. The marker shows the attachment station.</p>
+        </article>
+        <article class="box">
+          <h2><i data-icon="activity"></i>What the results support</h2>
+          <p>Adding physics lowered speed error by 1.33 percentage points and increased frequency error by 0.72 points. No method met the 2% goal for both outputs.</p>
+          <p>The predictions assume flutter at a known density. They cannot distinguish flutter from divergence. The solver assumes 1% damping and omits higher bending modes. This study does not establish transfer to other wings.</p>
+          <a class="link" href="../data/raw/naca-tn-1594.pdf" target="_blank" rel="noopener">Open NACA TN 1594<i data-icon="external"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Research use only · Do not use for flight clearance.</span><a href="#method">NACA TN 1594 · Study methods<i data-icon="rightArrow"></i></a></footer>
+</body>
+</html>

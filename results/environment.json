@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-20T00:25:35.029897+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.0",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "torch": "2.14.0+cpu",
+  "torch_threads": 1,
+  "device": "cpu",
+  "dtype": "float64",
+  "code_sha256": {
+    "evaluate.py": "e24d94904236afa6ce5073d0eaed662874d2309182b28e1163254157f4ac667b",
+    "measurements.py": "9fa73e2afc8e91e35f4ac4a7c19c0b58fe3c265ed471815ccd6bcbe15b76b0c0",
+    "physics.py": "b39d6d6ee8b63feeff9307ee517cee3ebac779454df1d62aea06398f8dd676a9",
+    "pilot.py": "34165eeb09d81a27da2eed0cad3d2e61636b22350941d2d562be5c3eef5129cb",
+    "reference.py": "2a8c67e574c69d05a5d8dfd8e7b01865f67b4817c1b903717d1d56282e054edd",
+    "report.py": "cefcfb3ea6fcf7e22f70cd4f7e9361147a50ef390db132b751ba66aa520c30f1",
+    "run.py": "39be079bbd41be767aeec140236e605621378740e46ccbb26e78e37ba70677cf",
+    "train.py": "540ab17843305808f0fb174fd4054240cbeabb2cfdd95dcf116b000ba03979ba",
+    "validation.py": "60e90c9191161622cca19530728024210e6aedeca40721b7dfe2bf5d0c0aa30e"
+  },
+  "matplotlib": "3.11.2"
+}

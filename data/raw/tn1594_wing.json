@@ -1,0 +1,10 @@
+{
+  "chord_in": 8,
+  "span_in": 48,
+  "weight_lbf": 3.48,
+  "inertia_EA_in_lbf_s2": 0.0384,
+  "EI_lbf_in2": 140700,
+  "GJ_lbf_in2": 69200,
+  "elastic_axis_pct": 43.7,
+  "cg_pct": 45.4
+}

@@ -1,0 +1,62 @@
+{
+  "labels_42": {
+    "model": "labels_42",
+    "step": 250,
+    "label_loss": 0.0393979492156701,
+    "physics_loss": null,
+    "val_speed_pct": 6.5176259923140325,
+    "val_frequency_pct": 22.544109115778,
+    "reload_max_abs": 0.0,
+    "fit_seconds": 1.398731900000712
+  },
+  "pinn_42": {
+    "model": "pinn_42",
+    "step": 2000,
+    "label_loss": 0.019491148430783135,
+    "physics_loss": 0.3704314033050389,
+    "val_speed_pct": 5.0327332943186045,
+    "val_frequency_pct": 20.14664148153522,
+    "reload_max_abs": 0.0,
+    "fit_seconds": 1.7922763999958988
+  },
+  "labels_43": {
+    "model": "labels_43",
+    "step": 250,
+    "label_loss": 0.02437905052465115,
+    "physics_loss": null,
+    "val_speed_pct": 7.362913597386019,
+    "val_frequency_pct": 21.29218877457122,
+    "reload_max_abs": 0.0,
+    "fit_seconds": 0.9475982000003569
+  },
+  "pinn_43": {
+    "model": "pinn_43",
+    "step": 1850,
+    "label_loss": 0.01699302842791195,
+    "physics_loss": 0.3076157610478221,
+    "val_speed_pct": 5.725084655558577,
+    "val_frequency_pct": 18.620508115813095,
+    "reload_max_abs": 0.0,
+    "fit_seconds": 1.7745391999924323
+  },
+  "labels_44": {
+    "model": "labels_44",
+    "step": 250,
+    "label_loss": 0.04326503284599262,
+    "physics_loss": null,
+    "val_speed_pct": 5.928978284228991,
+    "val_frequency_pct": 21.956108200179123,
+    "reload_max_abs": 0.0,
+    "fit_seconds": 0.9693267999973614
+  },
+  "pinn_44": {
+    "model": "pinn_44",
+    "step": 1050,
+    "label_loss": 0.038127991301865935,
+    "physics_loss": 0.8526675475681762,
+    "val_speed_pct": 5.7643003626928095,
+    "val_frequency_pct": 21.30783616219027,
+    "reload_max_abs": 0.0,
+    "fit_seconds": 1.8122290000028443
+  }
+}

@@ -1,46 +1,26 @@
-# Project snapshot and checklist
+# Study status and decision record
 
-**Updated 2026-12-19, Toronto · Stage 0 foundation verified**  
-[Run instructions](README.md) · [Source and units](data/README.md) · [Original roadmap](ROADMAP.md)
+**Updated 2026-12-19, Toronto. Measured-data study completed and reproduced.**
 
-| Question | Current answer |
-|---|---|
-| What runs today? | Offline source checks, SI conversion, reduced frequency, eight shape constraints, five span integrals and a beam frequency comparison. |
-| What passed? | 9 of 9 tests, including repeat-run consistency. |
-| What data are available? | One published wing experiment with 11 mass stations. Eight single pairs, one ambiguous record and two divergence records. |
-| What has been trained? | No network. Zero training labels, validation cases or final test cases have been assigned. |
-| What comes next? | Establish a measured wing family with known $GJ$ and chordwise $x$. Continue analytical matrix and sign checks independently. |
+[Run instructions](README.md) · [Experimental sources](data/README.md) · [Study report](results/report.md) · [Original roadmap](ROADMAP.md)
 
-## Decision affecting the roadmap
+## Findings and scope
 
-The roadmap's first time block is treated as Stage 0. Its original pilot requires a synthetic 17 × 17 grid. The factual-data requirement excludes that grid, so the executed pilot checks the environment and calculations against published inputs and analytical results. **The original center regression and finite validation MAPE remain unverified.** The roadmap's numerical targets and planning results are historical context only.
+[The verified run](results/environment.json) used 25 labeled runs from NACA TN 1594. Validation used 16 runs and the held-out comparison used 17 runs. The PINN achieved 4.97% speed MAPE and 13.74% frequency MAPE. Adding the residual improved speed and worsened frequency relative to the paired neural baseline. IDW gave the lowest frequency MAPE. See [metrics and failed targets](results/metrics.json).
 
-The [NACA source](data/README.md) varies a concentrated mass along the span. It cannot supply the proposed two-input study. Before defining a split, document the measured design coverage, independence of configurations, measurement uncertainty and available onset observations. If the evidence cannot support the planned counts, report the shortfall and revise the study design explicitly.
+The report gives a single wing stiffness. It does not identify a response surface over varying torsional rigidity and distributed mass offset. The study therefore uses the observed attachment configurations and tunnel density. The full source was inspected for transcription, so this is retrospective evaluation. The original 100 independent test cases, synthetic center regression, grid, extra unlabeled synthetic points and bilinear interpolation were excluded. The optional 9-label sensitivity experiment was omitted. Generalization to new wings, data savings across budgets and flight safety remain unestablished.
 
-## Checklist
+## Completed work
 
-### Stage 0 · Foundation
+- [x] Preserve the TR 1390 pilot and nine foundation checks. Verify its scan, transcriptions, boundary conditions, physical-span integrals and beam frequencies.
+- [x] Archive TN 1594 and extract its fixed wing, 12 attachments and 96 run records. Record units, model assumptions, exclusions and possible dependencies.
+- [x] Check coupled structural mass, eccentric weight terms, aerodynamic signs, added mass, zero density, zero flow, first instability and normalized mode residuals.
+- [x] Keep repeated configurations in a single split. Record all [split IDs](results/splits.json) and solver statuses, including unavailable comparisons.
+- [x] Fit three paired seeds and a four-neighbor IDW baseline. Choose physics weight by validation. Freeze configuration, scoring code and checkpoints before test scoring.
+- [x] Score the available cases. Retain missed targets, uncertainty limitations and disagreement with the equations. Check both sweep spacings for all 86 no-plate runs.
+- [x] Save six models, per-run CSVs, four figures, report and rerun commands. Verify all 23 tests, packaged CLI, frozen hashes and repeat-run outputs.
 
-- [x] Check Python, NumPy, SciPy and PyTorch imports. Record versions and pin direct dependencies.
-- [x] Separate active numerical settings from proposed training parameters and seeds.
-- [x] Archive the report, verify transcriptions and preserve missing values and footnotes.
-- [x] Convert source units and compute reduced frequency for the eight eligible rows.
-- [x] Verify the six boundary conditions, both tip values and all five span integrals.
-- [x] Compare the Rayleigh estimate to the analytical cantilever bending solution.
-- [x] Run the tests and pilot. Preserve each run's configuration, inputs by hash, environment and results.
-- [x] Document reproducible commands, limitations and milestone history.
-
-### Remaining roadmap work
-
-- [ ] **Data compatibility.** Find published measured designs with matching geometry, inertia reference axis, stiffness, damping, fluid conditions, $GJ$, $x$ and observed instability type. Record source locations and units per case.
-- [ ] **Shared physics.** Extend `physics.py` with structural, added-mass and aerodynamic matrices. Test mass positivity, force signs, zero density and zero flow independently.
-- [ ] **Reference solver.** Implement `reference.py` for first-crossing detection, refinement, signed growth checks, complex mode ratios and explicit non-flutter statuses. Verify against documented compatible cases and repeat with a finer sweep.
-- [ ] **Study design.** Audit whether 25 training labels, 16 validation cases and 100 independent test cases are available. Record split IDs, duplicate checks and solver calls separately. Keep held-out outcomes closed until settings freeze.
-- [ ] **Baselines and PINN.** Implement `train.py`, paired seeds, loss histories, checkpoint selection and reload checks. Check whether measured inputs support bilinear interpolation. Compare on identical labels.
-- [ ] **Independent evaluation.** Freeze settings and `evaluate.py`. Score speed, frequency, coverage, mode ratio, phase, stability and seed variability. Record failures and assess the [roadmap targets](ROADMAP.md#evaluation-and-acceptance).
-- [ ] **Delivery.** Complete `run.py`, input bounds, solver comparison, four figures and report. Verify the full pipeline in a fresh output folder and update the README.
-
-## Verified numerical snapshot
+## Stage 0 record
 
 Run ID **`20261220T000205.981070Z`** in [local run history](outputs/README.md), recorded at 19:02 Toronto time on December 19. The folder name uses UTC.
 
@@ -63,3 +43,9 @@ At each milestone, update the snapshot and checklist above, then **append** a ro
 | 2026-12-19 18:59 −05:00 | Verified the NACA scan and distinguished the measured columns from the calculated ones. | [Tables III and IV](data/raw/naca-tr-1390.pdf#page=7) | Check units and analytical calculations. |
 | 2026-12-19 19:01 −05:00 | Four beam tests passed. The expanded suite hit a Windows temporary-directory permission error. | Eight passes and one test setup error | Isolate temporary test runs under the workspace. |
 | 2026-12-19 19:02 −05:00 | Verified the Stage 0 pilot after relocating test output. | 9/9 passed. Run `20261220T000205.981070Z`. | Establish compatible data and extend shared physics. |
+| 2026-12-19 19:14 −05:00 | Archived a compatible source for attachment effects. One wing precludes stiffness inference. | [NACA TN 1594](data/README.md#naca-tn-1594) | Verify SI conversion and exclusions. |
+| 2026-12-19 19:17 −05:00 | Hash check caught a typing error in the manifest. Corrected it against the source bytes. Found 58 usable pairs in 53 groups. | [Split audit](results/splits.json) | Fit paired methods using 25 measured labels. |
+| 2026-12-19 19:21 −05:00 | Full physics weight worsened validation errors. The best of four weights was 0.01. | [Validation trials](results/validation.csv), run `20261220T002050.622465Z` | Freeze choices before scoring. |
+| 2026-12-19 19:22 −05:00 | First full study missed both accuracy targets and all 17 stability brackets. No further model tuning. | `20261220T002234.651248Z` | Check plots, equations and repeatability. |
+| 2026-12-19 19:25 −05:00 | The new pipeline test hit Windows temporary directory permissions. Used the existing workspace test pattern. All 23 passed. | [Test suite](tests/) | Reproduce in a fresh output folder. |
+| 2026-12-19 19:27 −05:00 | Verified the same split IDs, identical case, prediction and history CSV bytes, and identical test scores. Added an equal-configuration summary after scoring. Verified packaged checksums and run 30. | [Snapshot](results/report.md), `20261220T002535.029897Z` | Additional wing families and measured damping are needed for a broader study. |

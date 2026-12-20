@@ -1,0 +1,7 @@
+{
+  "half_chord_in": 4,
+  "span_in": 48,
+  "mass_per_length_lbf_s2_per_in2": 1.877e-4,
+  "EI_lbf_in2": 1.407e5,
+  "GJ_lbf_in2": 0.692e5
+}
